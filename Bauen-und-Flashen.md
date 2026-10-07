@@ -1,7 +1,3 @@
-# 9. Bauen und Flashen
-
-[← Signierung](08-Signierung.md) · [Weiter: Offene Punkte →](10-Offene-Punkte.md)
-
 ## Voraussetzungen
 
 - Baum unter `/root/aosp`, Local Manifest `viseos_tegu.xml`, Blobs extrahiert und
@@ -20,7 +16,7 @@ Ergebnis in `out/target/product/tegu/`: `boot.img`, `init_boot.img`, `vendor_boo
 `vendor_kernel_boot.img`, `dtbo.img`, `vbmeta*.img`, `system.img`, `vendor.img`, `product.img`,
 `system_ext.img`, `super_empty.img` u. a. Bootloader- und Radio-Images entstehen bewusst keine.
 
-Der Lunch-Typ ist derzeit `userdebug` (siehe [Offene Punkte](10-Offene-Punkte.md)).
+Der Lunch-Typ ist derzeit `userdebug` (siehe [Offene Punkte](Offene-Punkte)).
 
 ## Release-Build
 
@@ -70,5 +66,9 @@ Images und OTAs an.
 
 ## Updates
 
-Alle weiteren Updates kommen per OTA über ViseUpdate (siehe [OTA-Updates](07-OTA-Updates.md)).
+Alle weiteren Updates kommen per OTA über ViseUpdate (siehe [OTA-Updates](OTA-Updates)).
 Ab dem zweiten Release erzeugt `--incremental` zusätzlich kleine Delta-Pakete.
+
+---
+
+[← Signierung](Signierung) · [Offene Punkte →](Offene-Punkte)

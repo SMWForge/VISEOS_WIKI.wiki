@@ -1,7 +1,3 @@
-# 3. Gerät tegu: Anpassungen
-
-[← Quellbaum](02-Quellbaum-und-Aufbau.md) · [Weiter: Blobs →](04-Blobs.md)
-
 Die Gerätebäume stammen von LineageOS `lineage-24.0`. ViseOS nutzt die **AOSP-Variante**
 `aosp_tegu.mk` und entfernt alles, was `vendor/lineage` oder `hardware/lineage` voraussetzt.
 Die Änderungen in den Lineage-Repos sind bewusst klein gehalten und eignen sich als Patches.
@@ -37,7 +33,7 @@ wird. Das wertet der Build per `inherit-product` erst **nach** `viseos_tegu.mk` 
 
 **Ergebnis:** `boot.img` und `dtbo.img` sind im Nutzinhalt identisch zu Stock (per `cmp`
 geprüft). Nur der AVB-Footer wird vom Build neu erzeugt und mit dem ViseOS-Schlüssel signiert
-(siehe [Signierung](08-Signierung.md)).
+(siehe [Signierung](Signierung)).
 
 ## Patches an den Lineage-Gerätebäumen
 
@@ -61,7 +57,7 @@ Entfernt wurden zwei Blöcke:
 | `# Touch` | `include hardware/google/pixel/touch/device.mk` | gehört zum Lineage-Touch-HAL (`vendor.lineage.touch-service.pixel`). `hardware/google/pixel/touch` ist ohnehin ausgeblendet. |
 
 **Funktionsverlust:** Lineage-Ladebegrenzung (Akkuschonung über den Health-HAL) und der
-Touch-Empfindlichkeitsmodus (Handschuhmodus). Siehe [Offene Punkte](10-Offene-Punkte.md).
+Touch-Empfindlichkeitsmodus (Handschuhmodus). Siehe [Offene Punkte](Offene-Punkte).
 
 Geprüft mit `build.sh selinux_policy` (grün).
 
@@ -89,11 +85,15 @@ dass `META/ab_partitions.txt` keine Firmware enthält.
 vbmeta vbmeta_system vbmeta_vendor vendor vendor_boot vendor_dlkm vendor_kernel_boot`
 
 **Folge:** Die Firmware bleibt auf dem Stand, der per Google-Factory-Image geflasht wurde
-(`CP2A.260805.005`). Sie muss auf **beiden** A/B-Slots stehen, siehe [Bauen und Flashen](09-Bauen.md).
+(`CP2A.260805.005`). Sie muss auf **beiden** A/B-Slots stehen, siehe [Bauen und Flashen](Bauen-und-Flashen).
 
 ## SEPolicy
 
 - Keine Änderungen an `system/sepolicy`.
 - ViseUpdate bringt eigene Regeln in `packages/apps/ViseUpdate/sepolicy` mit
-  (`SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS`, siehe [OTA](07-OTA-Updates.md)).
+  (`SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS`, siehe [OTA](OTA-Updates)).
 - Die entfernten Lineage-Blöcke (Health, Touch) beseitigen die einzigen Policy-Fehler.
+
+---
+
+[← Quellbaum und Aufbau](Quellbaum-und-Aufbau) · [Proprietäre Blobs →](Proprietäre-Blobs)

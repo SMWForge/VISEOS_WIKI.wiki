@@ -1,7 +1,3 @@
-# 1. Überblick
-
-[← Start](README.md) · [Weiter: Quellbaum →](02-Quellbaum-und-Aufbau.md)
-
 ## Was ist ViseOS?
 
 ViseOS ist ein Android-Betriebssystem von SMWForge:
@@ -18,7 +14,7 @@ ViseOS ist ein Android-Betriebssystem von SMWForge:
 | Android | 17 (SDK 37), AOSP-Release `cp2a` |
 | Kernel | Stock-GKI Linux 6.1 (android14-11) aus dem Factory-Image `CP2A.260805.005` |
 | Blobs | `CP2A.260805.005` (Pixel-Factory-Image) |
-| Gerätebäume | LineageOS `lineage-24.0` (nur die Device-/HAL-Repos, siehe [Quellbaum](02-Quellbaum-und-Aufbau.md)) |
+| Gerätebäume | LineageOS `lineage-24.0` (nur die Device-/HAL-Repos, siehe [Quellbaum](Quellbaum-und-Aufbau)) |
 | Update-Verfahren | A/B (Virtual A/B) über `update_engine`, Client ViseUpdate |
 | Marke im System | Brand `ViseOS`, Modell „ViseOS on Pixel 9a“, Hersteller `SMWForge` |
 
@@ -47,14 +43,18 @@ Diese Regeln gelten für jede Änderung am Baum:
 
 | Bereich | Änderung | Seite |
 |---|---|---|
-| Gerätebäume | Lineage-Health und Lineage-Touch entfernt, Kernel-Pfad überschreibbar gemacht, LineagePARTS ausgeblendet | [3](03-Geraet-tegu.md) |
-| Kernel | Stock-GKI + 328 Module als Prebuilt in `vendor/viseos/prebuilts/kernel/tegu/6.1` | [3](03-Geraet-tegu.md) |
-| Blobs | Rust-Prebuilts → `cc_prebuilt`, `libjson` aus Stock, doppelte Rust-Libs gefiltert, Firmware entfernt | [4](04-Blobs.md) |
-| Telefon | ViseCall ersetzt den AOSP-Dialer, mit Overlays für Standard-Dialer und Telecom | [5](05-System-Apps.md#visecall) |
-| Einrichtung | ViseSetup ersetzt Provision/SdkSetup | [5](05-System-Apps.md#visesetup) |
-| Startbildschirm | ViseOSLauncher (privilegiert, Platform-Key) | [5](05-System-Apps.md#viseoslauncher) |
-| Fehlerberichte | ViseReport + Konfigurations-Overlay (Server-URL) | [5](05-System-Apps.md#visereport) |
-| Datensicherung | ViseBackup (eigener BackupTransport) | [5](05-System-Apps.md#visebackup) |
-| Systemupdates | ViseUpdate + SELinux-Regeln + Server-URL `ota.smwforge.global` | [5](05-System-Apps.md#viseupdate), [7](07-OTA-Updates.md) |
-| App-Store | SMWAppStore (vorsigniert, `/product/app`) | [5](05-System-Apps.md#smwappstore) |
-| Signierung | eigene Release- und AVB-Schlüssel statt AOSP-Testschlüssel | [8](08-Signierung.md) |
+| Gerätebäume | Lineage-Health und Lineage-Touch entfernt, Kernel-Pfad überschreibbar gemacht, LineagePARTS ausgeblendet | [3](Gerät-tegu) |
+| Kernel | Stock-GKI + 328 Module als Prebuilt in `vendor/viseos/prebuilts/kernel/tegu/6.1` | [3](Gerät-tegu) |
+| Blobs | Rust-Prebuilts → `cc_prebuilt`, `libjson` aus Stock, doppelte Rust-Libs gefiltert, Firmware entfernt | [4](Proprietäre-Blobs) |
+| Telefon | ViseCall ersetzt den AOSP-Dialer, mit Overlays für Standard-Dialer und Telecom | [5](System-Apps#visecall) |
+| Einrichtung | ViseSetup ersetzt Provision/SdkSetup | [5](System-Apps#visesetup) |
+| Startbildschirm | ViseOSLauncher (privilegiert, Platform-Key) | [5](System-Apps#viseoslauncher) |
+| Fehlerberichte | ViseReport + Konfigurations-Overlay (Server-URL) | [5](System-Apps#visereport) |
+| Datensicherung | ViseBackup (eigener BackupTransport) | [5](System-Apps#visebackup) |
+| Systemupdates | ViseUpdate + SELinux-Regeln + Server-URL `ota.smwforge.global` | [5](System-Apps#viseupdate), [7](OTA-Updates) |
+| App-Store | SMWAppStore (vorsigniert, `/product/app`) | [5](System-Apps#smwappstore) |
+| Signierung | eigene Release- und AVB-Schlüssel statt AOSP-Testschlüssel | [8](Signierung) |
+
+---
+
+[← Start](Home) · [Quellbaum und Aufbau →](Quellbaum-und-Aufbau)

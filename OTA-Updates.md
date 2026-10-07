@@ -1,7 +1,3 @@
-# 7. OTA-Updates
-
-[← Werkzeuge](06-Werkzeuge.md) · [Weiter: Signierung →](08-Signierung.md)
-
 ## Überblick
 
 ```
@@ -140,11 +136,11 @@ Update von ViseUpdate also das Paket neu bauen.
 | 1. Vorabprüfung | Release-Schlüssel vorhanden, Server per SSH erreichbar, `viseupdate-publish` installiert, ≥ 30 GB frei, keine Firmware im Build |
 | 2. Build | `build.sh target-files-package otatools` mit eindeutiger `BUILD_NUMBER=viseos.JJJJMMTT.HHMMSS` |
 | 3. Firmware-Prüfung | keine Bootloader-/Radio-Partition in `META/ab_partitions.txt`, keine Images in `RADIO/` |
-| 4. Signieren | `sign_target_files_apks` mit `/root/.viseos-keys`, danach automatische Prüfung (siehe [Signierung](08-Signierung.md)) |
+| 4. Signieren | `sign_target_files_apks` mit `/root/.viseos-keys`, danach automatische Prüfung (siehe [Signierung](Signierung)) |
 | 5. OTA | `ota_from_target_files -k releasekey`: volles Paket, mit `--incremental` zusätzlich ein Delta zum zuletzt veröffentlichten Build (nur bei gleichen Schlüsseln) |
 | 6. Images (optional `--images`) | Fastboot-Paket für die Erstinstallation + `avb_pkmd.bin` + `FLASHEN.txt` in `release/<gerät>-<version>/` |
 | 7. Veröffentlichen | per SSH (`rsync --partial`, dann `viseupdate-publish`), lokal oder als Staging-Ordner |
-| 8. Archiv | signierte target_files nach `ota-archive/` (die letzten 3), Basis für das nächste Delta |
+| 8. Archiv | signierte target_files nach `ota-archive/` (die letzten 3, je Build und Schlüsselsatz). Basis für das nächste Delta, das nur auf einem Build mit **denselben Schlüsseln** aufbaut. |
 
 | Option | Bedeutung |
 |---|---|
@@ -164,7 +160,11 @@ eindeutig zuordnen.
 
 ## Wichtig: Firmware
 
-OTAs von ViseOS enthalten **keine** Firmware, siehe [Gerät](03-Geraet-tegu.md#firmware-bootloaderradio).
+OTAs von ViseOS enthalten **keine** Firmware, siehe [Gerät](Gerät-tegu#firmware-bootloaderradio).
 Beim A/B-Wechsel startet das Gerät mit der Firmware des anderen Slots. Deshalb muss die
 CP2A-Firmware bei der Erstinstallation auf **beide** Slots geflasht werden, siehe
-[Bauen und Flashen](09-Bauen.md).
+[Bauen und Flashen](Bauen-und-Flashen).
+
+---
+
+[← Werkzeuge](Werkzeuge) · [Signierung →](Signierung)

@@ -1,7 +1,3 @@
-# 4. Proprietäre Blobs
-
-[← Gerät tegu](03-Geraet-tegu.md) · [Weiter: System-Apps →](05-System-Apps.md)
-
 ## Quelle
 
 | | |
@@ -26,7 +22,7 @@ Das Script ruft der Reihe nach auf:
 | 1 | `fix-blobs.py` | baut `rust_prebuilt_*` in `vendor/google/tegu/Android.bp` zu `cc_prebuilt_*` um. Die `*.dylib.so`-Abhängigkeiten kommen als `viseos_rust_*`-Module aus dem Stock-`vendor.img`, außerdem erzeugt es `products/tegu/rust-blobs.mk`. | AOSP verbietet Rust-Prebuilts außerhalb von `/system`. |
 | 2 | `add-stock-libs.py libjson` | übernimmt fehlende Vendor-Libs 1:1 aus dem Stock-`vendor.img` | Lineage baut `libjson` aus Quellcode, in ViseOS gibt es diese Quellen nicht (Regel 2) |
 | 3 | `filter-rust-blobs.py` | entfernt die `viseos_rust_*`-Module, die AOSP selbst für vendor baut (Liste `rust-from-source.txt`) | Soong erzeugt für **jedes** definierte Modul Install-Regeln, sonst kollidieren z. B. `vendor/lib64/libaho_corasick.dylib.so` aus AOSP und aus Stock |
-| 4 | `strip-firmware.py` | entfernt Firmware aus `AB_OTA_PARTITIONS` und die `add-radio-file`-Zeilen | Regel 5: keine Firmware in Images/OTA (siehe [Gerät](03-Geraet-tegu.md#firmware-bootloaderradio)) |
+| 4 | `strip-firmware.py` | entfernt Firmware aus `AB_OTA_PARTITIONS` und die `add-radio-file`-Zeilen | Regel 5: keine Firmware in Images/OTA (siehe [Gerät](Gerät-tegu#firmware-bootloaderradio)) |
 
 AOSP baut diese Rust-Bibliotheken selbst, deshalb kommen sie **nicht** aus Stock
 (`rust-from-source.txt`):
@@ -40,6 +36,10 @@ libregex_automata libregex libregex_syntax librustutils libstd`
   `vendor/viseos/scripts`, nicht von Hand in die generierten Dateien. Sonst sind sie nach der
   nächsten Extraktion weg.
 - Die Vendor-APKs aus den Blobs sind vorsigniert (`PRESIGNED`) und werden beim
-  [Signieren](08-Signierung.md) nicht verändert.
+  [Signieren](Signierung) nicht verändert.
 - Bei einem neuen Factory-Image: Blobs neu extrahieren, `prepare-blobs.sh`,
   `prepare-kernel.py`, dann bauen.
+
+---
+
+[← Gerät tegu](Gerät-tegu) · [System-Apps →](System-Apps)

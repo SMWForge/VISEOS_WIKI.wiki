@@ -1,7 +1,3 @@
-# 10. Offene Punkte
-
-[← Bauen und Flashen](09-Bauen.md) · [Weiter: Änderungsprotokoll →](11-Aenderungsprotokoll.md)
-
 Stand: 7. Oktober 2026
 
 ## Vor dem ersten öffentlichen Release
@@ -9,13 +5,13 @@ Stand: 7. Oktober 2026
 | # | Punkt | Warum wichtig | Wo |
 |---|---|---|---|
 | 1 | **ViseReport-Upload-Key setzen.** `config_upload_key` im Overlay ist nur ein Platzhalter. | Fehlerberichte werden sonst vom Server abgelehnt | `vendor/viseos/apps/ViseReportConfig/res/values/config.xml` (über `install_to_vendor.sh --server-url … --upload-key …` von ViseReport) |
-| 2 | **OTA-Server einrichten:** DNS `ota.smwforge.global`, `viseupdate-server` installieren, `certbot --nginx` | ohne Server keine Updates. Das Veröffentlichen per SSH ist noch ungetestet. | [OTA-Updates](07-OTA-Updates.md#der-ota-server) |
-| 3 | **Release-Schlüssel offline sichern** (`/root/.viseos-keys`, verschlüsselt, zwei Kopien) | Schlüsselverlust = nie wieder Updates | [Signierung](08-Signierung.md) |
+| 2 | **OTA-Server einrichten:** DNS `ota.smwforge.global`, `viseupdate-server` installieren, `certbot --nginx` | ohne Server keine Updates. Das Veröffentlichen per SSH ist noch ungetestet. | [OTA-Updates](OTA-Updates#der-ota-server) |
+| 3 | **Release-Schlüssel offline sichern** (`/root/.viseos-keys`, verschlüsselt, zwei Kopien) | Schlüsselverlust = nie wieder Updates | [Signierung](Signierung) |
 | 4 | **Build-Typ `user` statt `userdebug` erwägen** | `userdebug` erlaubt `adb root` und ist debuggable. Für Endgeräte ist `user` üblich. `build.sh` setzt den Lunch-Typ fest auf `userdebug`. | `vendor/viseos/scripts/build.sh` |
 | 5 | **`ro.vise.version` setzen** | ViseUpdate zeigt die installierte ViseOS-Version aus dieser Property an. Sie fehlt bisher. | z. B. `PRODUCT_SYSTEM_EXT_PROPERTIES` in `common.mk` |
 | 6 | **`vendor/viseos` committen** | Der Großteil (scripts, products, config, Apps, NOTES.md) ist im Git-Repo noch nicht eingecheckt | `vendor/viseos` |
-| 7 | **Lineage-Patches sichern**: `device/google/tegu/device-tegu.mk` (1 Zeile) und `device/google/zumapro/common.mk` (−10 Zeilen) | lokale Änderungen in Lineage-Repos gehen bei `repo sync` verloren. Als Fork oder Patch-Satz ablegen. | [Gerät tegu](03-Geraet-tegu.md#patches-an-den-lineage-gerätebäumen) |
-| 8 | **Firmware auf beiden Slots** bei der Erstinstallation | OTAs enthalten keine Firmware. Nach einem Slotwechsel muss die Firmware des anderen Slots passen. | [Bauen und Flashen](09-Bauen.md) |
+| 7 | **Lineage-Patches sichern**: `device/google/tegu/device-tegu.mk` (1 Zeile) und `device/google/zumapro/common.mk` (−10 Zeilen) | lokale Änderungen in Lineage-Repos gehen bei `repo sync` verloren. Als Fork oder Patch-Satz ablegen. | [Gerät tegu](Gerät-tegu#patches-an-den-lineage-gerätebäumen) |
+| 8 | **Firmware auf beiden Slots** bei der Erstinstallation | OTAs enthalten keine Firmware. Nach einem Slotwechsel muss die Firmware des anderen Slots passen. | [Bauen und Flashen](Bauen-und-Flashen) |
 
 ## Funktionsverluste gegenüber LineageOS
 
@@ -43,3 +39,7 @@ Stand: 7. Oktober 2026
 - Kanal `beta` für Testgeräte (`--channel beta` in `build_and_update.sh`).
 - Firmware-Updates: Bisher nur per Factory-Image (Projektregel). Ob Firmware je per OTA
   ausgeliefert werden soll, ist eine offene Entscheidung.
+
+---
+
+[← Bauen und Flashen](Bauen-und-Flashen) · [Änderungsprotokoll →](Änderungsprotokoll)

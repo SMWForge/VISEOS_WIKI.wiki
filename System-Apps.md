@@ -1,7 +1,3 @@
-# 5. System-Apps
-
-[← Blobs](04-Blobs.md) · [Weiter: Werkzeuge →](06-Werkzeuge.md)
-
 ## Übersicht
 
 | App | Paket | Ablage im Image | Signatur | Ersetzt | Quelle / Einbindung |
@@ -15,7 +11,7 @@
 | [SMWAppStore](#smwappstore) | `com.smwforge.smw_app_store` | `/product/app` | vorsigniert | – | `vendor/smwforge/smwappstore` |
 
 „Platform“ heißt: Der Build signiert die App mit dem Platform-Schlüssel neu. Im Release ist das
-der ViseOS-Platform-Schlüssel, siehe [Signierung](08-Signierung.md). Erst dadurch bekommt die App
+der ViseOS-Platform-Schlüssel, siehe [Signierung](Signierung). Erst dadurch bekommt die App
 Signature-Rechte und darf versteckte APIs nutzen. Privilegierte Rechte
 (`signature|privileged`) brauchen zusätzlich eine **Privapp-Allowlist** unter
 `/system_ext/etc/permissions`. Fehlt dort ein Eintrag, bootet ein Gerät mit
@@ -83,7 +79,7 @@ Kotlin, ohne AndroidX.
 | Einbindung | Block in `visecall.mk` (`PRODUCT_PACKAGES += ViseReport ViseReportConfigOverlay`) |
 | Aktualisieren | `vise-app.sh -addorupdate ViseReport true` (das bestehende Overlay bleibt erhalten) |
 
-> Der Upload-Key im Overlay ist derzeit nur ein Platzhalter, siehe [Offene Punkte](10-Offene-Punkte.md).
+> Der Upload-Key im Overlay ist derzeit nur ein Platzhalter, siehe [Offene Punkte](Offene-Punkte).
 
 ## ViseBackup
 
@@ -108,7 +104,7 @@ Vollständige Sicherung ohne Google:
 ## ViseUpdate
 
 OTA-Client für A/B-Updates über `update_engine`. Er erscheint unter
-*Einstellungen → System → Systemupdate*. Details auf der Seite [OTA-Updates](07-OTA-Updates.md).
+*Einstellungen → System → Systemupdate*. Details auf der Seite [OTA-Updates](OTA-Updates).
 
 | | |
 |---|---|
@@ -131,9 +127,13 @@ App-Store von SMWForge.
 
 ## Neue Apps hinzufügen
 
-Mit [`vise-app.sh`](06-Werkzeuge.md#vise-appsh):
+Mit [`vise-app.sh`](Werkzeuge#vise-appsh):
 
 ```bash
 /root/aosp-tools/vise-app.sh -addorupdate <GitHub-Repo> true    # privilegierte System-App
 /root/aosp-tools/vise-app.sh -addorupdate <GitHub-Repo> false   # normale vorinstallierte App
 ```
+
+---
+
+[← Proprietäre Blobs](Proprietäre-Blobs) · [Werkzeuge →](Werkzeuge)

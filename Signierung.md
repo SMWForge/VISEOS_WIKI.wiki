@@ -1,7 +1,3 @@
-# 8. Signierung
-
-[← OTA-Updates](07-OTA-Updates.md) · [Weiter: Bauen und Flashen →](09-Bauen.md)
-
 ## Warum eigene Schlüssel?
 
 Ein normaler AOSP-Build ist mit den **öffentlich bekannten** AOSP-Testschlüsseln signiert. Mit
@@ -93,7 +89,7 @@ fastboot flash avb_custom_key avb_pkmd.bin
 fastboot flashing lock          # löscht alle Daten
 ```
 
-Vollständige Schritte stehen auf der Seite [Bauen und Flashen](09-Bauen.md#bootloader-wieder-sperren).
+Vollständige Schritte stehen auf der Seite [Bauen und Flashen](Bauen-und-Flashen#bootloader-wieder-sperren).
 
 - **Downgrade-Schutz:** Der Rollback-Index ist das Sicherheitspatch-Datum
   (`PLATFORM_SECURITY_PATCH_TIMESTAMP`). Bei gesperrtem Bootloader lässt sich kein älterer Build
@@ -106,3 +102,7 @@ Vollständige Schritte stehen auf der Seite [Bauen und Flashen](09-Bauen.md#boot
 Geräte mit einem Testschlüssel-Build nehmen kein Release-OTA an, denn ihr `otacerts.zip` enthält
 den testkey. Außerdem passen ihre App-Daten nicht zu den neuen Platform-Signaturen. Der Umstieg
 braucht deshalb **einmal eine Neuinstallation mit Wipe**. Danach laufen alle Updates per OTA.
+
+---
+
+[← OTA-Updates](OTA-Updates) · [Bauen und Flashen →](Bauen-und-Flashen)

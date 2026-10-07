@@ -1,15 +1,12 @@
-# 6. Werkzeuge
-
-[← System-Apps](05-System-Apps.md) · [Weiter: OTA-Updates →](07-OTA-Updates.md)
-
 | Werkzeug | Ort | Zweck |
 |---|---|---|
 | [`build.sh`](#buildsh) | `vendor/viseos/scripts/` | einziger Einstieg zum Bauen |
 | [`vise-app.sh`](#vise-appsh) | `/root/aosp-tools/` | Apps aus GitHub klonen/aktualisieren und einbinden |
 | [`build_and_update.sh`](#build_and_updatesh) | `/root/aosp-tools/` | bauen, signieren, OTA erzeugen und veröffentlichen |
 | [`make-release-keys.sh`](#make-release-keyssh) | `/root/aosp-tools/` | Release-Schlüssel erzeugen |
-| [`viseupdate-server`](07-OTA-Updates.md#der-ota-server) | `/root/aosp-tools/viseupdate-server/` | Debian-Paket für den OTA-Server |
-| `prepare-blobs.sh`, `prepare-kernel.py` | `vendor/viseos/scripts/` | siehe [Blobs](04-Blobs.md), [Kernel](03-Geraet-tegu.md#kernel) |
+| [`viseupdate-server`](OTA-Updates#der-ota-server) | `/root/aosp-tools/viseupdate-server/` | Debian-Paket für den OTA-Server |
+| `lib/check_signed_tf.py` | `/root/aosp-tools/` | prüft signierte target_files an den echten Signaturen auf Testschlüssel (von `build_and_update.sh` genutzt) |
+| `prepare-blobs.sh`, `prepare-kernel.py` | `vendor/viseos/scripts/` | siehe [Blobs](Proprietäre-Blobs), [Kernel](Gerät-tegu#kernel) |
 
 ## build.sh
 
@@ -70,7 +67,7 @@ Umgebungsvariablen: `AOSP_DIR`, `VISE_SRC_DIR`, `VISE_GIT_BASE`, `ANDROID_HOME`.
 ## build_and_update.sh
 
 Bauen, signieren und als OTA veröffentlichen, in einem Schritt. Ausführlich auf der Seite
-[OTA-Updates](07-OTA-Updates.md#veröffentlichen-mit-build_and_updatesh).
+[OTA-Updates](OTA-Updates#veröffentlichen-mit-build_and_updatesh).
 
 ```bash
 /root/aosp-tools/build_and_update.sh --version 1.0.0 --changelog CHANGELOG.md --incremental
@@ -80,4 +77,8 @@ Bauen, signieren und als OTA veröffentlichen, in einem Schritt. Ausführlich au
 
 Erzeugt alle Release-Schlüssel nach `/root/.viseos-keys`. Vorhandene Schlüssel überschreibt es
 nie, es ergänzt nur fehlende, z. B. für neue APEX-Module. Details auf der Seite
-[Signierung](08-Signierung.md).
+[Signierung](Signierung).
+
+---
+
+[← System-Apps](System-Apps) · [OTA-Updates →](OTA-Updates)

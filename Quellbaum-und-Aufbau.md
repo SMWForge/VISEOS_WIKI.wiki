@@ -1,7 +1,3 @@
-# 2. Quellbaum und Aufbau
-
-[← Überblick](01-Ueberblick.md) · [Weiter: Gerät tegu →](03-Geraet-tegu.md)
-
 ## Repos
 
 Der Baum liegt auf dem Build-Rechner unter `/root/aosp`: AOSP Android 17 plus ein Local Manifest
@@ -11,11 +7,11 @@ Der Baum liegt auf dem Build-Rechner unter `/root/aosp`: AOSP Android 17 plus ei
 |---|---|---|
 | `device/google/tegu` | LineageOS `android_device_google_tegu` | Gerätebaum Pixel 9a |
 | `device/google/zumapro` | LineageOS `android_device_google_zumapro` | Plattform Tensor G4 (BoardConfig, SEPolicy, HAL-Konfiguration) |
-| `device/google/tegu-kernels` | LineageOS `android_device_google_tegu-kernels` | nur Ladelisten, wird für ViseOS **nicht** genutzt (siehe [Kernel](03-Geraet-tegu.md#kernel)) |
+| `device/google/tegu-kernels` | LineageOS `android_device_google_tegu-kernels` | nur Ladelisten, wird für ViseOS **nicht** genutzt (siehe [Kernel](Gerät-tegu#kernel)) |
 | `hardware/google/pixel` | LineageOS `android_hardware_google_pixel` | Pixel-HALs |
 | `hardware/google/pixel-sepolicy` | LineageOS `android_hardware_google_pixel-sepolicy` | Pixel-SEPolicy |
 | `tools/extract-utils`, `prebuilts/extract-tools`, `lineage/scripts` | LineageOS | nur für die Blob-Extraktion |
-| `vendor/google/tegu` | extrahiert aus `CP2A.260805.005` | proprietäre Blobs (siehe [Blobs](04-Blobs.md)) |
+| `vendor/google/tegu` | extrahiert aus `CP2A.260805.005` | proprietäre Blobs (siehe [Blobs](Proprietäre-Blobs)) |
 | `vendor/viseos` | eigenes Repo | alles ViseOS-Spezifische |
 | `vendor/smwforge/smwappstore` | eigenes Repo | SMWAppStore |
 | `packages/apps/ViseBackup` | GitHub `SMWForge/ViseBackup` | Backup-App (Soong-Quellprojekt) |
@@ -23,7 +19,7 @@ Der Baum liegt auf dem Build-Rechner unter `/root/aosp`: AOSP Android 17 plus ei
 
 Die Gradle-Projekte ViseReport, The_ViseOS_Launcher, ViseCall und ViseSetup werden außerhalb des
 Baums gebaut. Als fertige APK kommen sie per `android_app_import` nach `vendor/viseos/apps/`.
-Für Report und Launcher erledigt das [`vise-app.sh`](06-Werkzeuge.md#vise-appsh).
+Für Report und Launcher erledigt das [`vise-app.sh`](Werkzeuge#vise-appsh).
 
 ### Ausgeblendete Verzeichnisse (`.find-ignore`)
 
@@ -93,3 +89,7 @@ PRODUCT_MANUFACTURER := SMWForge
 
 `common.mk` ist für alle ViseOS-Produkte gedacht (auch Cuttlefish/GSI). Gerätespezifisches gehört
 nach `products/<gerät>/`.
+
+---
+
+[← Überblick](Überblick) · [Gerät tegu →](Gerät-tegu)
